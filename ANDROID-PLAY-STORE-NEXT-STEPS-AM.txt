@@ -1,0 +1,13 @@
+GOOGLE PLAY STORE — ቀጣይ የሥራ ዝርዝር
+
+1. PWA በCloudflare ላይ መልቀቅና HTTPS/Privacy Policy ማረጋገጥ።
+2. የመጨረሻ Android application ID/package name መወሰን (ለምሳሌ com.gebrulawoffice.app ገና ሀሳብ ብቻ ነው)።
+3. TWA ፕሮጀክት በBubblewrap ማመንጨት።
+4. Android signing key/Play App Signing ማዘጋጀት። የprivate keystore እና passwords በደህና በተጠቃሚው ኮምፒውተር ላይ ይጠበቁ፤ በChatGPT ውስጥ አይላኩ።
+5. የPlay App Signing certificate SHA-256 ከPlay Console ማውጣትና በ/.well-known/assetlinks.json ውስጥ ማስገባት።
+6. AAB ማመንጨት፣ በAndroid መሣሪያ ላይ መፈተሽ፣ በPlay Console internal testing ማቅረብ።
+7. Store listing: App name, description, screenshots, 512x512 icon, feature graphic, category, contact email, privacy policy URL.
+8. Data Safety form እና content rating በእውነተኛው data flow መሠረት መሙላት።
+9. Play Console የdeveloper verification/testing መስፈርቶች ካሉ ማሟላት።
+
+ማስታወሻ፦ AAB ከመገንባቱ በፊት package ID እና signing certificate መወሰን ያስፈልጋል። እነዚህ የደህንነት መረጃዎች ናቸው፤ private key/password ለማንም አይላኩ።

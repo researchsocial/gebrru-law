@@ -1,0 +1,42 @@
+GEBRRU LAW OFFICE — V13 DEPLOYMENT GUIDE (Amharic)
+===============================================
+
+V13 የሚያካትተው
+- ለደንበኞች የማይታይ የአድሚን መቆጣጠሪያ፤ /admin በCloudflare Access እና Worker JWT ማረጋገጫ የተጠበቀ ነው።
+- የጠበቃ የግል አጀንዳ፤ ቀጠሮ መመዝገብ፣ ማሻሻልና መሰረዝ። በደንበኛ ፖርታል/API አይታይም።
+- የውክልና ዝግጅት መመሪያና FAQ።
+- የJSON ምላሽ ባዶ/የተበላሸ ሲሆን የሚያሳይ የተሻለ ስህተት አያያዝ።
+- የተጫነ PWA ላይ “አፕዴት ያድርጉ” ቁልፍ፤ አዲስ መጫን አይጠይቅም።
+- Cloudflare D1 ውስጥ የግል አጀንዳ ማከማቻ።
+
+A. GitHub
+1. የZIP ፋይሉን Extract ያድርጉ። የውስጡን ፋይሎች/ፎልደሮች በቀጥታ ወደ gebrru-law-office repository root ይጫኑ፤ ከሌላ አቃፊ ውስጥ አያስገቡ።
+2. በwrangler.jsonc ውስጥ database_id የቀድሞውን ትክክለኛ D1 ID ይጠብቁ። REPLACE_WITH... ከታዩ ብቻ በCloudflare D1 የዳታቤዝ ID ይተኩ።
+3. ከዚያ GitHub commit ያድርጉ፤ Cloudflare Pages/Workers build እንዲጨርስ ይጠብቁ።
+
+B. D1 DATABASE — አስፈላጊ
+Cloudflare Dashboard > Workers & Pages > D1 > gebrru-law-office-db > Console ይግቡ።
+- የቀድሞው ዳታቤዝ ከሆነ እና migrations 0001 እና 0002 ቀድሞ ከተፈጸሙ፣ migrations/0003_admin_agenda.sql ውስጥ ያለውን SQL አንድ ጊዜ ያስኬዱ።
+- አዲስ ዳታቤዝ ከሆነ፣ በቅደም ተከተል migrations/0001_initial.sql፣ migrations/0002_next_date.sql፣ migrations/0003_admin_agenda.sql ያስኬዱ።
+- አንድ migration ከዚህ በፊት ተፈጽሞ ከሆነ በድጋሚ አያስኬዱት። 0003 ለአጀንዳው appointments ሰንጠረዥን ይፈጥራል።
+
+C. ADMIN SECURITY — አስፈላጊ
+1. Cloudflare Zero Trust > Access > Applications ውስጥ Self-hosted application ይፍጠሩ። Domain: gebrru-law-office.gebre2050.workers.dev (ወይም በእውነት የሚጠቀሙት hostname)።
+2. Path policies: /admin* እና /api/admin/*። Allow policy ላይ የአድሚን ኢሜይልዎን ብቻ ያስገቡ። ለደንበኞች አትፍቀዱ።
+3. Worker > Settings > Variables and Secrets:
+   - CF_ACCESS_TEAM_DOMAIN = your-team.cloudflareaccess.com (Text variable)
+   - CF_ACCESS_AUD = የAccess Application AUD Tag (Secret)
+   - DB D1 binding = DB፣ ዳታቤዝ = gebrru-law-office-db
+4. የCloudflare Access መተግበሪያው ትክክለኛ AUD እና Team domain ካልተዋቀሩ አድሚኑ አይገባም። ይህ የደህንነት መከላከያ ነው።
+
+D. ሙከራ
+- https://YOUR-HOST/api/health ይክፈቱ፤ database=connected መሆን አለበት።
+- /admin ይክፈቱ፤ Access ማረጋገጫ ይጠይቃል።
+- በአድሚን ገብተው አጀንዳ ይመዝግቡ፣ ያሻሽሉ፣ ይሰርዙ።
+- የደንበኛ ፖርታሉን በሌላ የግል አሳሽ ይክፈቱ፤ የአጀንዳው መረጃ መታየት የለበትም።
+- የደንበኛ ቅጽና የጉዳይ ክትትል ይሞክሩ።
+
+ማስጠንቀቂያ
+- የውክልና ሰነዶች ዝርዝር አጠቃላይ መመሪያ ነው፤ በጉዳዩ አይነት ተጨማሪ ማስረጃ/ሰነድ ሊጠየቅ ይችላል።
+- የJSON ስህተት አያያዝ ተሻሽሏል፤ ግን ዳታቤዝ ወይም API ካልተዋቀረ የመሠረታዊ አገልግሎት ችግርን ብቻውን አያስወግድም።
+- ይህ የማሻሻያ ZIP ነው፤ በGitHub ላይ ከጫኑ በኋላ የCloudflare deployment ስኬትን እና D1 migration መፈጸሙን ያረጋግጡ።

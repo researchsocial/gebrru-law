@@ -1,0 +1,14 @@
+{
+  "name": "gebrru-law-office",
+  "private": true,
+  "version": "13.0.0",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply gebrru-law-office-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply gebrru-law-office-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  }
+}

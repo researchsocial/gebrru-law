@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gebrru-law-office",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./cloudflare-assets",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gebrru-law-office-db",
+      "database_id": "e47c4818-5ee9-43e9-9aee-aa574bd057e0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "CF_ACCESS_TEAM_DOMAIN": "REPLACE_WITH_YOUR_TEAM.cloudflareaccess.com"
+  }
+}

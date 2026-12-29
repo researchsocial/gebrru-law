@@ -1,0 +1,12 @@
+V12 የመጫኛ መመሪያ (የቀድሞዎቹን SETUP ፋይሎች ይተካል)
+
+1. በGitHub ያለውን wrangler.jsonc መጀመሪያ ይክፈቱ። database_id እና CF_ACCESS_TEAM_DOMAIN እውነተኛ እሴቶች ካሉት፣ በአዲሱ ፋይል ውስጥ ያሉትን REPLACE_... በእነዚሁ ይተኩ።
+2. ፋይሎቹን ወደ repository root ይጫኑ።
+3. ከመጫኑ በፊት ወይም ወዲያው ዳታቤዙን ያድሱ (አስፈላጊ)፦
+   npx wrangler d1 migrations apply gebrru-law-office-db --remote
+   በCommand line ካልተጠቀሙ፣ Cloudflare > D1 > gebrru-law-office-db > Console ውስጥ አንድ ጊዜ ያስኬዱ፦
+   ALTER TABLE cases ADD COLUMN next_date TEXT;
+   ዳታቤዙ አዲስ ከሆነ በመጀመሪያ migrations/0001_initial.sql ያስኬዱ።
+4. Cloudflare Access application የሚጠቀሙበት hostname ላይ ይሁን፣ paths፦ /admin* እና /api/admin/*
+5. Worker > Settings > Variables and Secrets ውስጥ CF_ACCESS_AUD (የAccess application AUD tag) secret መኖሩን ያረጋግጡ።
+6. ሙከራ፦ /api/health (database: connected)፣ የሙከራ ጥያቄ፣ /admin፣ የጉዳይ ክትትል።

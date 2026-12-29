@@ -1,0 +1,24 @@
+GEBRRU LAW OFFICE — VERSION 11.0 የመጫኛ መመሪያ
+
+አስፈላጊ፦ ይህ ZIP የነበረውን gebrru-law-office Worker ለማዘመን ነው። አዲስ Worker አይፍጠሩ፣ ነባሩን Worker አይሰርዙ።
+
+1. ZIP ፋይሉን Extract ያድርጉ። ከውስጡ ያለውን Gebru-Law-Office-PWA-v10-Cloudflare ፎልደር ይክፈቱ።
+2. በGitHub ውስጥ ወደ ነባሩ gebrru-law-office repository ይግቡ። የZIP ውስጡን ይዘት (ፎልደሩን ሳይጨምር) በRepository root ላይ ይጫኑ፤ ነባሩን ፋይሎች በአዲሶቹ ይተኩ።
+3. wrangler.jsonc ውስጥ ያለው database_id የአሁኑን D1 Database ID መያዙን ያረጋግጡ። REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID ከታየ ከመጫን በፊት በእውነተኛው ID ይተኩ። ነባሩን DB አይቀይሩ።
+4. የCloudflare Access Team Domain እና CF_ACCESS_AUD secret ነባሩ እንዳሉ ያረጋግጡ። ሚስጥሮችን በGitHub source code ውስጥ አታስቀምጡ።
+5. GitHub Commit ያድርጉ። Cloudflare Workers & Pages > gebrru-law-office > Deployments ውስጥ አዲሱ ስሪት እስኪDeploy ድረስ ይጠብቁ።
+6. የጤና ፈተና፦ https://gebrru-law-office.researchsocial0.workers.dev/api/health ይክፈቱ። database=connected መሆን አለበት።
+7. /admin ይክፈቱ፤ Cloudflare Access login ካለፈ በኋላ Dashboard መታየት አለበት። አዲስ የሙከራ ጥያቄ በመላክ የጉዳይ ቁጥር፣ የጉዳይ ዝርዝር፣ status update እና timeline ይፈትሹ።
+
+የሚጠበቁ የCloudflare ማሰሪያዎች
+- Worker name: gebrru-law-office
+- Assets binding: ASSETS
+- D1 binding: DB
+- D1 database name: gebrru-law-office-db (ነባሩን ዳታቤዝ ይጠቀሙ)
+- Cloudflare Access Application hostname: gebrru-law-office.researchsocial0.workers.dev። Paths: /admin* እና /api/admin/*። ለተፈቀዱ የቢሮ ኢሜይሎች ብቻ፤ MFA አስገዳጅ።
+
+የዳታቤዝ ማስታወሻ
+Version 11 አዲስ D1 table አይፈልግም፤ migration 0001 ያለው ስኪማ ይበቃል። አዲስ database አትፍጠሩ፣ ዳታቤዝ አትሰርዙ።
+
+የተገደቡ ባህሪያት
+የClient tracking አሁን reference እና phone last four digits ይጠቀማል፤ ይህ ለሙሉ client login የሚተካ አይደለም። የሚስጥር ሰነዶችን በዚህ ስሪት በድረገጹ ላይ አታስገቡ። ከProduction በፊት MFA፣ Access policies፣ D1 backup/restore እና የተጠቃሚ ፈቃድ ሙከራ ያረጋግጡ።

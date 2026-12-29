@@ -1,0 +1,10 @@
+GEBRRU LAW OFFICE — VERSION 10.1
+
+ከV10 የተወሰዱ ማሻሻያዎች
+- የቀጥታ ድረገጽ አድራሻ gebrru-law-office.gebre2050.workers.dev በcanonical, sitemap እና social metadata ውስጥ ተዘምኗል።
+- የመነሻ ገጽ የግላዊነት ማስታወቂያ ከD1 ዳታቤዝ አሠራር ጋር ተስማምቷል።
+- D1 ካልተዋቀረ ወይም migration ካልተተገበረ የAPI health ግልጽ 503 ሁኔታ ይመልሳል።
+- የደንበኛ ቅጽና የጉዳይ ክትትል D1 ከሌለ ግልጽ 503 ይመልሳሉ።
+- .gitignore እና የስሪት ማስታወሻ ተጨምረዋል።
+
+ማስታወሻ፦ ይህ ማሻሻያ የCloudflare D1 ዳታቤዝ መፍጠር፣ database_id ማስገባት፣ migration ማስኬድ እና Cloudflare Access ማዋቀርን አያስቀርም። እነዚህ በCloudflare አካውንት ውስጥ መፈጸም አለባቸው።

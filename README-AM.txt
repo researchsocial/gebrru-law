@@ -1,0 +1,1 @@
+GEBRRU LAW OFFICE V13\n\nየመጀመሪያ መመሪያ: SETUP-V13-AM.txt ያንብቡ።\nየማሻሻያ ዝርዝር: RELEASE-NOTES-V13-AM.txt\n\nGitHub repository root ላይ ፋይሎቹን ይጫኑ። D1 migration 0003 እና Cloudflare Access ማዋቀር አስፈላጊ ናቸው።\n
